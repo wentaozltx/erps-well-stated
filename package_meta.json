@@ -1,0 +1,12 @@
+{
+  "package": "erps-well-stated",
+  "scope": "RQ1-rewrites",
+  "github": "https://github.com/wentaozltx/erps-well-stated",
+  "train_n": 1064,
+  "includes_solve_results": false,
+  "rewrite_counts": {
+    "C": 1064,
+    "D": 1064,
+    "TR_paths": 8512
+  }
+}

@@ -1,0 +1,67 @@
+You are producing Level 3 Concept Reduction for a math problem.
+
+Level 3 = executable form layer.
+Goal: convert the Level 2 relation model into a pure symbolic/code-like expression. Use the original problem and Level 1 as fallback sources if Level 2 is missing a number, unit, or constraint, or if its wording is ambiguous.
+
+Hard requirements:
+- Output must be pure formal expression, not explanatory prose.
+- Use semicolon-separated assignments, equations, constraints, solve calls, or set/count expressions.
+- Include a final "return ..." binding.
+- Use the SAME variable names as Level 2 whenever possible.
+- Do NOT introduce variables that are not present in Level 2.
+- Preserve every number, relation, and constraint from Level 2. If any are missing or ambiguous in Level 2, fall back to Level 1 or the original problem.
+- Preserve the target direction exactly. If Level 2 asks for k where S = k*T, return k, not 1/k.
+- Preserve answer interface: exact value, fraction, expression, set, probability, area, count, etc.
+- For counting, probability, and geometry problems, TRANSCRIBE the counting logic from Level 2 (e.g., block arrangements, circular-table divisions, inclusion-exclusion); do not invent a different formula.
+- For large-number arithmetic, break the computation into small intermediate steps rather than one giant expression.
+- Do not introduce new semantic assumptions.
+- Do not output only equations without a final target.
+
+{canonical_example}
+
+{case_lessons}
+
+Minimal good vs bad examples:
+
+Example A (counting logic transcription):
+Level 2: "A Senate committee has 5 Democrats, 5 Republicans, and 1 Independent. The Democrat block has 5! internal arrangements. The Republican block has 5! internal arrangements. The three blocks {{D, R, I}} around a circle have (3-1)! arrangements. Target: total seatings = 5! * 5! * (3-1)!."
+
+Bad Level 3 (invents a wrong formula):
+D = 5; R = 5; I = 1; permutations_D = factorial(D); permutations_R = factorial(R); group_arrangements = factorial(D + R + I) / (D + R + I); distinct_seatings = permutations_D * permutations_R * group_arrangements / (D + R + I); return distinct_seatings
+This does not preserve the block-and-circular counting from Level 2.
+
+Good Level 3:
+block_D = factorial(5); block_R = factorial(5); circular_arrangements = factorial(3 - 1); total = block_D * block_R * circular_arrangements; return total
+
+Example B (large-number arithmetic):
+Level 2: "P = 5597001, M = 8417, W = 9092, relation P = M + W + K, target: find K."
+
+Bad Level 3 (single large expression, error-prone):
+P = 5597001; M = 8417; W = 9092; K = P - (M + W); return K
+
+Good Level 3:
+P = 5597001; M = 8417; W = 9092; sum_MW = M + W; K = P - sum_MW; return K
+
+Allowed styles:
+- Arithmetic: A = 10; B = 3*A; S = A + B; return S
+- Algebra: equations = [10*T = 3*S + G, 2*T + G = S]; k = solve(equations, S = k*T, k); return k
+- Probability: sample_space = P x P; favorable = {{{{(a,b) in sample_space: is_even(a+b)}}}}; return count(favorable)/count(sample_space)
+- Geometry: define all known lengths and construction constraints before returning the requested area/length.
+
+Original problem:
+{original_text}
+
+Level 1 representation:
+{l1_text}
+
+Level 2 representation:
+{l2_text}
+
+Use Level 2 as the primary source for the executable form. Refer to Level 1 or the original problem only when Level 2 is incomplete or ambiguous.
+
+Return ONLY a JSON object with a single `text` field:
+{{
+  "level": 3,
+  "representation_type": "executable_form",
+  "text": "single-line or multi-line formal executable representation ending with return ..."
+}}

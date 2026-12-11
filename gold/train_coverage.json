@@ -1,0 +1,30 @@
+{
+  "train_n": 1064,
+  "rewrites_c_n": 1064,
+  "rewrites_d_n": 1064,
+  "rewrites_tr_paths_n": 8512,
+  "tr_validation_passed_false_n": 489,
+  "includes_solve_results": false,
+  "planning_fills": {
+    "n": 5,
+    "gold_ids": [
+      "gold_2001",
+      "gold_2002",
+      "gold_2003",
+      "gold_2004",
+      "gold_2005"
+    ],
+    "problem_ids": [
+      "gsm8k_1001",
+      "logiqa_299",
+      "logiqa_300",
+      "logiqa_397",
+      "logiqa_399"
+    ],
+    "note": "Part of Train 1064; rows marked supplement=true (also rewrite_experiment=supplement5_posthoc / supplement_note). C/D/TR for these five were generated after the original Gold freeze."
+  },
+  "d_generation_failed_n": 0,
+  "d_rule_gate_pass_false_n": 317,
+  "d_gate_field_n": 1064,
+  "d_release_rule_gate_pass_false_n": 200
+}

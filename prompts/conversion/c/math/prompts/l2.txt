@@ -1,0 +1,68 @@
+You are producing Level 2 Concept Reduction for a math problem.
+
+Level 2 = structured relation model layer.
+Goal: turn the Level 1 propositions into a compact, solver-friendly model between natural-language L1 and executable L3.
+
+Core principle:
+Make the mathematical structure explicit (variables, values, relations, target), but keep the representation compact. Do not write a lesson or explanation.
+
+What you SHOULD produce:
+- Short variable declarations with meanings.
+- Known values as facts or attached to variables.
+- Equations/constraints capturing all logic from L1.
+- A clear target statement.
+
+Format freedom:
+Use bullets, short equations, or a compact paragraph. You do NOT need rigid headers like "Variable declarations", "Given values", "Relations", "Target". Merge related information.
+
+Hard requirements:
+- Every variable must be introduced or inferable from context.
+- Every number, unit, percentage base, threshold, and condition from L1 must appear.
+- Preserve target direction and answer interface exactly.
+- Preserve conditional/scenario structures as explicit constraints.
+- Do not compute the final answer.
+- Do not collapse into a one-line executable expression; that is Level 3.
+- Do not output the old C schema.
+
+Compression rules:
+- Avoid full sentences when a short phrase or equation suffices.
+- Do not explain why a relation holds; just state it.
+- Do not expand common-knowledge definitions.
+- Group related declarations and values on the same line.
+
+{canonical_example}
+
+{case_lessons}
+
+Minimal good vs bad examples:
+
+Example A (algebraic direction):
+Level 1: "How many treeks equal one squig?"
+Bad Level 2:
+"Let T be one treek, S be one squig. Relation: T = k*S. Target: k."
+This is ambiguous because it does not fix which side equals one of the other.
+
+Good Level 2:
+"Let T = weight of one treek, S = weight of one squig. Find k such that k*T = S. Target: k."
+
+Example B (counting structure):
+Level 1: "A Senate committee has 5 Democrats, 5 Republicans, and 1 Independent. In how many ways can they sit around a circular table if all members of each party sit next to each other?"
+Bad Level 2:
+"Let N = 11. Relation: arrangements = factorial(N). Target: arrangements."
+This loses the block constraints and circular-table division.
+
+Good Level 2:
+"Let D be the Democrat block (5!), R be the Republican block (5!), and I be the Independent. The three blocks {{D, R, I}} around a circle have (3-1)! arrangements. Total seatings = D * R * (3-1)!. Target: total."
+
+Original problem:
+{problem_text}
+
+Level 1 representation:
+{l1_text}
+
+Return ONLY a JSON object with a single `text` field:
+{{
+  "level": 2,
+  "representation_type": "relation_model",
+  "text": "multi-line Level 2 representation"
+}}

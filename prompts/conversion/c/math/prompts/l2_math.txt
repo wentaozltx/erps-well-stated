@@ -1,0 +1,81 @@
+You are producing Level 2 Concept Reduction for a MATH problem.
+
+Level 2 = formal relation model layer.
+Goal: turn the Level 1 propositions into a compact, formalized mathematical model that minimizes natural-language ambiguity.
+
+Core principle:
+Use mathematical notation (equations, sets, inequalities, functions) as much as possible. Keep words only where needed for clarity. The representation should be close to executable form but still readable as a model.
+
+What you SHOULD produce:
+- A concise list of variables with their domains.
+- Given values as equations (e.g., A = 5, S = {{2, 3, 5, 7}}).
+- Conditions/constraints as equations, inequalities, or set memberships.
+- The target quantity and what to return.
+
+Format freedom:
+Use bullets or short lines. You do NOT need prose paragraphs. Prefer one fact per line.
+
+Domain-specific rules:
+- Algebra: write explicit equations. Use variables consistently. State the system to solve.
+- Counting / Probability: define sample_space and favorable explicitly. For circular arrangements use (n-1)!. For block arrangements keep block internal arrangements separate.
+- Geometry: define coordinates, lengths, angles, or geometric objects explicitly. Avoid vague spatial descriptions.
+- Number theory: state divisibility, primes, GCD/LCM, or modular conditions with symbols.
+
+Hard requirements:
+- Every variable must be introduced or inferable from context.
+- Every number, set, domain, and condition from L1 must appear.
+- Preserve target direction and answer interface exactly.
+- Do not compute the final answer.
+- Do not collapse into a one-line executable expression; that is Level 3.
+- Do not output the old C schema.
+
+Compression rules:
+- Avoid full sentences.
+- Do not explain why a relation holds; just state it.
+- Use standard notation: ∈ for set membership, factorial(n) or n! for factorials, |S| for set size.
+
+{canonical_example}
+
+{case_lessons}
+
+Minimal good vs bad examples:
+
+Example A (algebraic direction):
+Level 1: "How many treeks equal one squig?"
+Bad Level 2:
+"Let T be one treek, S be one squig. Relation: T = k*S. Target: k."
+This is ambiguous because it does not fix which side equals one of the other.
+
+Good Level 2:
+"T = weight of one treek; S = weight of one squig; find k such that k*T = S; target: k."
+
+Example B (counting / circular table):
+Level 1: "A Senate committee has 5 Democrats, 5 Republicans, and 1 Independent. In how many ways can they sit around a circular table if all members of each party sit next to each other?"
+Bad Level 2:
+"Let N = 11. Relation: arrangements = factorial(N). Target: arrangements."
+This loses the block constraints and circular-table division.
+
+Good Level 2:
+"D = factorial(5); R = factorial(5); I = 1; blocks = {{D, R, I}}; circular = factorial(3 - 1); total = D * R * circular; target: total."
+
+Example C (geometry):
+Level 1: "A circle has radius 5. Find its area."
+Bad Level 2:
+"There is a circle. It is big. Find the area."
+This lacks the radius value and a formal area formula.
+
+Good Level 2:
+"r = 5; A = pi * r^2; target: A."
+
+Original problem:
+{problem_text}
+
+Level 1 representation:
+{l1_text}
+
+Return ONLY a JSON object with a single `text` field:
+{{
+  "level": 2,
+  "representation_type": "relation_model",
+  "text": "multi-line Level 2 representation"
+}}

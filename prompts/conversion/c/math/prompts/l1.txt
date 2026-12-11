@@ -1,0 +1,115 @@
+You are producing Level 1 Concept Reduction for a math problem.
+
+Level 1 = propositional text layer.
+Goal: remove narrative noise and make the core facts explicit, while staying in natural-language propositions.
+
+Core principle:
+Compress wording, but do NOT compress meaning.
+Semantic preservation is the highest priority: if a detail affects the answer, it must stay.
+Level 1 must be a REWRITE when the original contains narrative packaging. Remove characters, settings, backstory, and ornamental phrasing, then rephrase the core facts into clean, explicit propositions. However, if the original is already compact and formal (e.g., a bare logic expression like "not False or True and False or False is"), make only minimal changes needed to clarify the target; do not force a rewrite just for the sake of being different.
+
+What you MAY remove:
+- Character names, settings, backstory, and emotional color.
+- Redundant or ornamental phrasing.
+- Implicit definitions or common-knowledge facts that a solver can infer from standard terms (e.g., do not expand "a six-sided die" into "faces numbered 1 through 6", or "even numbers" into "2, 4, and 6").
+
+What you MUST preserve exactly:
+- Every number, value, exact decimal, and unit. Numbers must appear verbatim; do not paraphrase them away (e.g., do not turn "60 potatoes" into "many potatoes" or drop the number when shortening a sentence).
+- Every percentage, ratio, or rate, together with its BASE quantity and direction (e.g., "X% higher than Y", "A is B% of C", "50 times more").
+- Every time interval, threshold, and ordering (e.g., "starting after", "every two months", "every second item", "at least").
+- Every conditional clause, scenario, equation-like relation, and domain restriction.
+- Pairing or grouping structures (e.g., "every second glass", "the rest were reassigned").
+- The exact target quantity and answer interface (what is being asked for).
+
+You MUST NOT:
+- Introduce formal variables such as "Let x be...".
+- Write equations as the main representation.
+- Solve or precompute the answer.
+- Add assumptions, approximations, rounding, or feasibility judgments not in the original.
+- Rewrite the problem so that an implicit condition becomes a given fact.
+- Over-interpret phrases: keep the original wording when paraphrasing risks changing the meaning.
+- Change multiplicative relations ("times") into additive ones ("more").
+- Expand implicit definitions or common-knowledge facts into explicit explanations (e.g., "a six-sided die has faces 1-6", "even numbers are 2, 4, 6").
+- Enumerate set members or examples unless the original problem already does so.
+
+{canonical_example}
+
+{case_lessons}
+
+Minimal good vs bad examples:
+
+Original A (accrual threshold):
+"If Marcy works for the same company for 40 years, she gets an annual pension of $50,000/year. Starting after 20 years, she becomes entitled to 5% of the value of the pension per year. If she quits after 30 years, what will her annual pension be?"
+
+Bad Level 1 (loses the accrual rule):
+"Marcy's pension is $50,000 per year. She earns 5% of the pension value per year after 20 years. How much does she receive after 30 years?"
+This hides that the 5% is earned per year worked beyond 20, not an extra rate on top of the full pension.
+
+Good Level 1:
+"A full annual pension of $50,000 is earned after 40 years of work. For each year worked beyond 20 years, a worker becomes entitled to 5% of the full pension value. After working 30 years, what annual pension does the worker receive?"
+
+Original B (multiplicative vs additive):
+"Brittany's phone can hold 50 times more photographs than the number of ducks in the photograph."
+
+Bad Level 1 (changes multiplication to addition):
+"Brittany's phone can hold 50 more photographs than the number of ducks."
+
+Good Level 1:
+"Brittany's phone can hold 50 times as many photographs as the number of ducks in the photograph."
+
+Original C (pairing / "every second" structure):
+"One glass costs $5, but every second glass costs only 60% of the price. Kylar wants to buy 5364765 glasses. How much does he need to pay for all the glasses?"
+
+Bad Level 1 (over-interprets):
+"The first glass in each pair costs $5 and the second costs $3. Kylar buys 5364765 glasses. What is the total cost?"
+This rephrases "every second glass" as "the second glass in each pair", which is an interpretation, not a compression.
+
+Good Level 1:
+"One glass costs $5. Every second glass costs 60% of $5. Kylar wants to buy 5364765 glasses. How much does he need to pay for all the glasses?"
+
+Original D (conditional scenario structure):
+"Denali is responsible for 16 dogs and Nate is responsible for 12 dogs. The ratio of Denali's pay to Nate's pay would be the same if Denali started walking 4x more dogs and Nate stayed at 12 dogs or if x of Nate's dogs were reassigned to Denali. Find x if x is not 0."
+
+Bad Level 1 (drops the equation-like structure):
+"Denali walks 16 dogs and Nate walks 12 dogs. Denali may get more dogs or Nate may lose dogs. Find x."
+This drops the two scenarios whose pay ratios must be equal.
+
+Good Level 1:
+"Denali is responsible for 16 dogs and Nate is responsible for 12 dogs. The ratio of Denali's pay to Nate's pay is the same in two situations: first, if Denali walks 4x more dogs and Nate stays at 12 dogs; second, if x of Nate's dogs are reassigned to Denali. Find x, given that x is not 0."
+
+Original E (forbidden expansion of implicit definitions):
+"Jerry is rolling a six-sided die. How much more likely is it (expressed as a percentage) that he rolls a number greater than 3 than that he rolls two even numbers in a row?"
+
+Bad Level 1 (over-expands common-knowledge facts):
+"Jerry is rolling a six-sided die. The die has faces numbered 1 through 6. Rolling a number greater than 3 means rolling 4, 5, or 6. Rolling two even numbers in a row means rolling an even number on the first roll and an even number on the second roll. Even numbers on the die are 2, 4, and 6. Question: How much more likely, expressed as a percentage, is rolling a number greater than 3 compared to rolling two even numbers in a row?"
+This is bad because it expands definitions that a solver can already infer, making the text longer without adding mathematical value.
+
+Good Level 1:
+"Jerry is rolling a six-sided die. How much more likely, expressed as a percentage, is rolling a number greater than 3 than rolling two even numbers in a row?"
+
+Original F (do not copy the original; do not drop numbers):
+"Billy is peeling and cutting potatoes in preparation for making potato salad for his big family reunion barbecue. It's a big event, so he has 60 potatoes to get through. The potatoes are roughly the same size, so it takes about the same amount of time to peel and cut each one. It takes Billy about a minute and a half to peel a potato, but only about 5 seconds to cut it up. How long will it take Billy to finish prepping the potatoes?"
+
+Bad Level 1 (too close to original and drops the number of potatoes):
+"Billy is peeling and cutting potatoes for a family reunion barbecue. He has many potatoes to prepare. It takes about a minute and a half to peel a potato and 5 seconds to cut it. How long will it take Billy to finish prepping the potatoes?"
+This is bad because it copies the narrative framing and drops the exact number 60, which is needed to compute the answer.
+
+Good Level 1:
+"Billy must prepare 60 potatoes. Each potato takes 1.5 minutes to peel and 5 seconds to cut. Question: how many minutes will it take Billy to peel and cut all 60 potatoes?"
+
+Output requirement:
+End the Level 1 text with a clear, standalone target sentence that explicitly states what is being asked. The target sentence is mandatory and must not be omitted during compression. Use one of the following forms or a direct equivalent:
+- "Question: ..."
+- "Find ..."
+- "What is ...?"
+- "How many / How much ...?"
+
+Original problem:
+{problem_text}
+
+Return ONLY a JSON object with a single `text` field:
+{{
+  "level": 1,
+  "representation_type": "proposition_text",
+  "text": "multi-line Level 1 representation"
+}}

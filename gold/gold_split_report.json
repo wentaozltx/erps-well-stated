@@ -1,0 +1,97 @@
+{
+  "schema": "gold_split_v3.1",
+  "created_at": "2026-07-08T08:26:56.130103+00:00",
+  "design": {
+    "typing_pool_filter": "corrected_pool, classification.agreement==1.0, primary_type in 2..10",
+    "e0_pp": 3.0,
+    "t_train": 1064,
+    "t_test": 1064,
+    "seed": 42,
+    "ldss_weight": "log(N_h+1)",
+    "train_source_priority": "human_verified_1556 then pool supplement"
+  },
+  "pool": {
+    "n_total": 6592,
+    "per_type": {
+      "2": 489,
+      "3": 411,
+      "4": 3980,
+      "5": 498,
+      "6": 190,
+      "7": 205,
+      "8": 46,
+      "9": 286,
+      "10": 487
+    }
+  },
+  "train": {
+    "n": 1064,
+    "per_type_quota": {
+      "2": 129,
+      "3": 125,
+      "4": 167,
+      "5": 129,
+      "6": 110,
+      "7": 112,
+      "8": 46,
+      "9": 118,
+      "10": 128
+    },
+    "per_type_actual": {
+      "2": 129,
+      "3": 125,
+      "4": 167,
+      "5": 129,
+      "6": 110,
+      "7": 112,
+      "8": 46,
+      "9": 118,
+      "10": 128
+    },
+    "from_human_verified_1556": 1059,
+    "supplement_log": [
+      {
+        "type": 8,
+        "shortfall": 5,
+        "supplemented": 5,
+        "from_gold": 41
+      }
+    ],
+    "wilson_half_width_pp": 2.999
+  },
+  "test": {
+    "n": 1064,
+    "per_type_quota": {
+      "2": 144,
+      "3": 138,
+      "4": 197,
+      "5": 144,
+      "6": 80,
+      "7": 93,
+      "8": 0,
+      "9": 125,
+      "10": 143
+    },
+    "per_type_actual": {
+      "2": 144,
+      "3": 138,
+      "4": 197,
+      "5": 144,
+      "6": 80,
+      "7": 93,
+      "9": 125,
+      "10": 143
+    },
+    "wilson_half_width_pp": 2.999
+  },
+  "disjointness": {
+    "train_intersect_test": 0,
+    "train_in_gold_v2": 1059,
+    "train_reuse_rate_vs_1556": 0.9953
+  },
+  "paths": {
+    "corrected_pool_dir": "code/result/TR-Challenge/code/source_type/corrected_pool",
+    "gold_v2": "code/main/TR/OK-save/mew/goldset_all.jsonl"
+  },
+  "release_note": "Released Train n=1064 = from_human_verified_1556 (1059) + five post-hoc Planning fills (gold_2001–gold_2005, supplement=true). The 1059 figures below are the pre-fill split stats."
+}

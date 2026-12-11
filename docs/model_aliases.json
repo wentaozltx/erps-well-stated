@@ -1,0 +1,44 @@
+{
+  "canonical_models": [
+    "gpt-4o-mini",
+    "gpt-5-mini",
+    "qwen3-flash",
+    "qwen3-plus",
+    "deepseek-v4-flash",
+    "deepseek-v4-pro",
+    "llama3.1-8b",
+    "llama3.1-70b"
+  ],
+  "source_directories": {
+    "C": {
+      "gpt-4o-mini": "gpt-4o-mini",
+      "gpt-5-mini": "gpt-5-mini",
+      "qwen3-flash": "qwen3-flash",
+      "qwen3-plus": "qwen3-plus",
+      "deepseek-v4-flash": "deepseek-v4-flash",
+      "deepseek-v4-pro": "deepseek-v4-pro",
+      "llama3.1-8b": "llama3.1-8b",
+      "llama3.1-70b": "llama3.1-70b"
+    },
+    "D": {
+      "gpt-4o-mini": "gpt-4o-mini",
+      "gpt-5-mini": "gpt-5-mini",
+      "qwen3-flash": "qwen-flash",
+      "qwen3-plus": "qwen-plus",
+      "deepseek-v4-flash": "deepseek-v4-flash",
+      "deepseek-v4-pro": "deepseek-v4-pro",
+      "llama3.1-8b": "llama3.1-8b",
+      "llama3.1-70b": "llama3.1-70b"
+    },
+    "TR": {
+      "gpt-4o-mini": "gpt-4o-mini",
+      "gpt-5-mini": "gpt-5-mini",
+      "qwen3-flash": "qwen-flash",
+      "qwen3-plus": "qwen-plus",
+      "deepseek-v4-flash": "deepseek-v4-flash",
+      "deepseek-v4-pro": "deepseek-v4-pro",
+      "llama3.1-8b": "llama3.1-8b",
+      "llama3.1-70b": "llama3.1-70b"
+    }
+  }
+}

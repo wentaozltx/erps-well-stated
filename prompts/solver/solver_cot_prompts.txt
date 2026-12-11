@@ -1,0 +1,32 @@
+===== MATH_COT_PROMPT =====
+Solve the following problem step by step. Show your reasoning clearly.
+
+Problem: {problem_text}
+
+At the end, write exactly one final line:
+Final Answer: \\boxed{{answer}}
+
+Your solution:
+
+===== LOGIQA_PROMPT =====
+{problem_text}
+
+Think step by step. At the end, write exactly one final line:
+Answer: X
+where X is the letter of the correct option (A, B, C, or D).
+
+===== BBH_PROMPT =====
+{problem_text}
+
+Think step by step. At the end, write exactly one final line:
+Answer: {{your_answer}}
+
+===== CODE_SOLVER_PROMPT =====
+Please solve the following programming problem. Write a complete, correct Python function.
+
+{problem_text}
+
+{function_name_hint}Your solution should be a self-contained Python code snippet with the required function definition.
+Do not include test cases, example usage, or explanations outside the code.
+
+Solution:

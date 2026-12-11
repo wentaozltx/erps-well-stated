@@ -1,0 +1,37 @@
+[
+  {
+    "problem_id": "gsm8k_1001",
+    "gold_id": "gold_2001",
+    "dataset": "GSM8K",
+    "domain": "math",
+    "source_type": 8
+  },
+  {
+    "problem_id": "logiqa_299",
+    "gold_id": "gold_2002",
+    "dataset": "LogiQA",
+    "domain": "logic",
+    "source_type": 8
+  },
+  {
+    "problem_id": "logiqa_300",
+    "gold_id": "gold_2003",
+    "dataset": "LogiQA",
+    "domain": "logic",
+    "source_type": 8
+  },
+  {
+    "problem_id": "logiqa_397",
+    "gold_id": "gold_2004",
+    "dataset": "LogiQA",
+    "domain": "logic",
+    "source_type": 8
+  },
+  {
+    "problem_id": "logiqa_399",
+    "gold_id": "gold_2005",
+    "dataset": "LogiQA",
+    "domain": "logic",
+    "source_type": 8
+  }
+]
