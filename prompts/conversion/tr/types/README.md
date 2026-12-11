@@ -2,7 +2,7 @@
 
 Runtime generation uses **one** builder: [`../tr_prompt.py`](../tr_prompt.py) → `create_type_transformation_prompt`.
 
-These markdown files unpack the **type formats** that builder embeds, so RQ1 readers can browse Type 2–10 without digging through the long prompt string.
+These markdown files unpack the **type formats** that builder embeds, so readers can browse Type 2–10 without digging through the long prompt string.
 
 | File | Type | In Train 1064×8? |
 |---|---|---|

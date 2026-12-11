@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RQ3 orchestrator solver presets — 对齐 Train 八模型 API 配置。"""
+"""Solver presets — 对齐 Train 八模型 API 配置。"""
 
 from __future__ import annotations
 

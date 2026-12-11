@@ -1,6 +1,6 @@
 {
   "package": "erps-well-stated",
-  "scope": "RQ1-rewrites",
+  "scope": "train-rewrites",
   "github": "https://github.com/wentaozltx/erps-well-stated",
   "train_n": 1064,
   "includes_solve_results": false,

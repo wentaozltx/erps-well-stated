@@ -1,4 +1,4 @@
-# Field reference (RQ1 Train rewrites)
+# Field reference (Train rewrites)
 
 | Notion | Meaning | Where |
 |---|---|---|
